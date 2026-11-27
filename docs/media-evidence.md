@@ -1,9 +1,10 @@
-﻿# Provenans media dan batas klaim • Match Notebook
+# Provenans media dan batas klaim • Match Notebook
 
 Turunan ini disiapkan untuk review lokal. Arsip asli dan sertifikat tetap di ruang kerja privat. Untuk publikasi selanjutnya, pemilik perlu memastikan persetujuan fotografer, penerbit, tim dan orang yang tampil sesuai penggunaan masing-masing.
 
 | Turunan di public/media | Asal dalam inventaris | Keputusan penyajian |
 | --- | --- | --- |
+| lineup.webp | references/barelang-team-lineup.jpg, unggahan pemilik | Enam robot di lapangan. Pemilik menyatakan izin penggunaan dan mengidentifikasi nomor 1 kuning sebagai robot penugasannya. Bidang foto tunggal mempertahankan geometri asli. |
 | robot-front.webp | Foto depan nomor 4, folder Barelang FC | Cutout dari board B mempertahankan geometri robot dan dudukan yang terlihat di foto. Review hanya memakai tampak depan. |
 | field-04.webp, field-09.webp, field-14.webp, keeper.mp4 | Rekaman lapangan keeper | Frame video asli dan transkode bisu 420 × 246. Durasi video turunan 35,43 detik. Audio dan metadata sumber dilepas. Adegan memperlihatkan posisi relatif robot dan bola. Ambang keputusan internal, lokasi pertandingan dan hasil percobaan tidak dapat disimpulkan dari rekaman. |
 | localization.webp | Screenshot lokalisasi | Crop lapangan 325 × 218. Menampilkan sebaran titik dan konteks lapangan. Konsole, nama host, path dan desktop berada di luar crop. |

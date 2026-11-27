@@ -1,4 +1,4 @@
-﻿# Match Notebook · Muhammad Akbar Iqvi
+# Match Notebook · Muhammad Akbar Iqvi
 
 Portfolio engineering interaktif berbahasa Inggris. Homepage memperkenalkan Akbar melalui potret, pekerjaan di Barelang FC, dan perjalanan robotika sejak 2024. Lima studi kasus memiliki URL sendiri. Tiga demo menjelaskan keputusan keeper, estimasi pose, dan kemiringan bidang dengan data sintetis.
 
@@ -17,7 +17,7 @@ Buka http://127.0.0.1:4173 untuk preview produksi. Mode development biasanya mem
 
 ## Review
 
-Gerakkan pointer pada hero dan pilih **Full view**. Buka timestamp pada featured story untuk melihat frame rekaman, lalu gunakan slider keeper. Dari Selected Work, coba urutan partikel pada halaman localization dan ubah normal bidang pada halaman depth. Pada mobile dan reduced motion, potret robot tetap dapat diganti framing.
+Arahkan pointer, fokuskan atau ketuk penanda 01 di atas goalkeeper kuning. Anotasi menghubungkan foto lineup ke studi strategi. Gerakkan pointer pada hero dan pilih **Full view**. Buka timestamp pada featured story untuk melihat frame rekaman, lalu gunakan slider keeper. Dari Selected Work, coba urutan partikel pada halaman localization dan ubah normal bidang pada halaman depth. Pada mobile dan reduced motion, framing foto lineup tetap dapat diganti.
 
 - [Handoff Windows dan Ubuntu](docs/DEVELOPMENT_HANDOFF.md)
 - [Asal media dan batas klaim](docs/media-evidence.md)

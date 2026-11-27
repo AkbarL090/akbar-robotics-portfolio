@@ -1,4 +1,4 @@
-﻿
+
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= '.local/pw-browsers'
 const { chromium } = await import('playwright')
 const channel=process.env.BROWSER_CHANNEL || (process.platform==='win32'?'msedge':'chromium')
@@ -11,7 +11,7 @@ const local=path.resolve('.local/browser')
 await mkdir(local,{recursive:true})
 await mkdir('review',{recursive:true})
 const browser=await chromium.launchPersistentContext(local,{
-  channel, headless:true,
+  channel, executablePath:process.env.CHROMIUM_PATH, headless:true,
   viewport:{width:1440,height:900},deviceScaleFactor:1,
   args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-crash-reporter','--disable-breakpad']
 })
@@ -39,6 +39,36 @@ try{
   }
   await page.mouse.move(1,1);await sleep();await shot('reset')
   passed('WebGL2 canvas, pointer sequence and pointer leave recorded')
+  const marker=page.getByRole('button',{name:'Inspect goalkeeper 01'})
+  async function markerUV(){
+    return page.locator('.marker').evaluate(el=>{
+      const r=el.getBoundingClientRect(), frame=el.parentElement.getBoundingClientRect()
+      return [(r.x+r.width/2-frame.x)/frame.width,(r.y+r.height/2-frame.y)/frame.height]
+    })
+  }
+  const neutral=await markerUV()
+  assert.ok(Math.abs(neutral[0]-.81175)<.005 && Math.abs(neutral[1]-.44625)<.005)
+  await page.mouse.move(hero.x+hero.width*.98,hero.y+hero.height*.6);await sleep()
+  assert.ok(Math.abs((await markerUV())[0]-neutral[0])>.0001)
+  await page.mouse.move(1,1);await sleep()
+  assert.ok(Math.abs((await markerUV())[0]-neutral[0])<.001)
+  await marker.focus()
+  assert.equal(await marker.getAttribute('aria-expanded'),'true')
+  await page.keyboard.press('Tab')
+  assert.equal(await page.locator(':focus').getAttribute('href'),'/work/goalkeeper')
+  await page.keyboard.press('Escape')
+  assert.equal(await marker.getAttribute('aria-expanded'),'false')
+  passed('Projected goalkeeper anchor, damped pointer reset, keyboard annotation and Escape')
+  for(const [i,title] of ['Particle distribution','Plane fit','Polibatam team','Motion routines'].entries()){
+    const link=page.locator('.work-index a').nth(i)
+    await link.hover();assert.match(await page.locator('.project-preview').innerText(),new RegExp(title))
+    await page.locator('.work-index a').nth((i+1)%4).focus()
+    await link.focus()
+    assert.match(await page.locator('.project-preview').innerText(),new RegExp(title))
+  }
+  await page.keyboard.press('Enter');await page.waitForURL('**/work/humanoid-motion')
+  await page.goBack();await page.locator('.hero').waitFor()
+  passed('Documentary previews and native round-trip case navigation')
   await page.getByRole('button',{name:'Full view'}).click()
   await sleep();await shot('full-view')
   assert.equal(await page.getByRole('button',{name:'Full view'}).getAttribute('aria-pressed'),'true')
@@ -57,6 +87,8 @@ try{
     await page.setViewportSize({width,height:width<700?844:900})
     await page.goto(origin);await page.evaluate(()=>document.fonts.ready);await canvas.waitFor();await sleep()
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    const anchor=await markerUV()
+    assert.ok(Math.abs(anchor[0]-.81175)<.006 && Math.abs(anchor[1]-.44625)<.006)
     await shot('width-'+width)
     if(width===1440 || width===1920){
       await page.evaluate(async()=>{await Promise.all(Array.from(document.images,img=>{img.loading='eager';return img.decode()}))})
@@ -84,13 +116,22 @@ try{
   assert.equal(await canvas.count(),0)
   assert.ok(await page.locator('.still').evaluate(i=>i.complete && i.naturalWidth>0))
   passed('WebGL disabled at startup retains image and text')
-  const touchBrowser=await chromium.launch({channel,headless:true})
+  const touchBrowser=await chromium.launch({channel,executablePath:process.env.CHROMIUM_PATH,headless:true})
   const mobile=await touchBrowser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1})
   const phone=await mobile.newPage();observe(phone);await phone.goto(origin);await phone.evaluate(()=>document.fonts.ready);await phone.waitForTimeout(900)
+  await phone.evaluate(async()=>{await Promise.all(Array.from(document.images,img=>{img.loading='eager';return img.decode()}))})
   await phone.screenshot({path:'review/mobile-390.png',fullPage:true})
   assert.equal(await phone.locator('canvas').count(),0)
+  await phone.getByRole('button',{name:'Inspect goalkeeper 01'}).tap()
+  assert.ok(await phone.locator('#keeper-note').isVisible())
+  await phone.getByRole('button',{name:'Close annotation'}).tap()
   await phone.getByRole('button',{name:'Full view'}).tap()
   assert.ok(await phone.locator('.viewport.full').count())
+  const mobileAnchor=await phone.locator('.marker').evaluate(el=>{
+    const frame=el.parentElement.getBoundingClientRect(),r=el.getBoundingClientRect()
+    return [(r.x-frame.x)/frame.width,(r.y-frame.y)/frame.height]
+  })
+  assert.ok(Math.abs(mobileAnchor[0]-.79)<.002 && Math.abs(mobileAnchor[1]-.45)<.002)
   await phone.getByRole('link',{name:'Work',exact:true}).tap()
   assert.equal(new URL(phone.url()).hash,'#work')
   await phone.goto(origin+'/work/goalkeeper')

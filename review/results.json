@@ -1,7 +1,9 @@
 {
-  "browser": "158.0.4370.33",
+  "browser": "159.0.8154.6",
   "checks": [
     "WebGL2 canvas, pointer sequence and pointer leave recorded",
+    "Projected goalkeeper anchor, damped pointer reset, keyboard annotation and Escape",
+    "Documentary previews and native round-trip case navigation",
     "Native scroll with scene visible",
     "Keyboard skip link and field note activation",
     "Layout without horizontal overflow at 360 px",

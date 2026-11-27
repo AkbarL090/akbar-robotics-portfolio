@@ -1,7 +1,9 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export function RobotPlate() {
   const host = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
   const fullView = useRef(false)
   const [full, setFull] = useState(false)
   useEffect(() => {
@@ -24,14 +26,23 @@ export function RobotPlate() {
     preference.addEventListener('change', initialize)
     return () => { controller.abort(); dispose?.(); preference.removeEventListener('change', initialize) }
   }, [])
-  return <figure className="plate">
+  return <figure className="plate" onPointerLeave={e => { if (!e.currentTarget.contains(document.activeElement)) setOpen(false) }}
+    onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
+    onKeyDown={e => { if(e.key === 'Escape'){trigger.current?.focus();setOpen(false)} }}>
     <div className={'viewport ' + (full ? 'full' : '')} ref={host}>
-      <img className="still" src="/media/robot-front.webp" alt="Barelang FC humanoid number 4 photographed from the front, mounted on its metal stand." />
-      <span className="plate-label mono">Barelang FC / Humanoid</span><span className="camera-label" aria-hidden="true">Head camera</span>
+      <img className="still" fetchPriority="high" width="1280" height="853" src="/media/lineup.webp" alt="Six Barelang FC humanoids line up behind a football. My assigned goalkeeper wears yellow number 1 on the right." />
+      <div className="marker">
+        <button ref={trigger} aria-label="Inspect goalkeeper 01" aria-expanded={open} aria-controls="keeper-note"
+          onPointerEnter={e=>{if(e.pointerType==='mouse')setOpen(true)}} onFocus={()=>setOpen(true)} onClick={()=>setOpen(true)}>01</button>
+      </div>
     </div>
-    <figcaption><span>No. 4 · {full ? 'Front elevation' : 'Front detail'}</span>
-      <button aria-pressed={full} aria-label="Full view" onClick={() => {fullView.current = !full; setFull(!full)}}>{full ? '− Detail' : '+ Full view'}</button></figcaption>
+    <aside id="keeper-note" hidden={!open}>
+      <strong>01 / HUMANOID GOALKEEPER</strong><p>My assigned robot — Barelang FC</p>
+      <ul><li>Ball perception</li><li>Decision logic</li><li>Goalkeeper strategy</li></ul>
+      <a href="/work/goalkeeper">Read the strategy ↗</a>
+      <button aria-label="Close annotation" onClick={()=>{trigger.current?.focus();setOpen(false)}}>×</button>
+    </aside>
+    <figcaption><span>Barelang FC / Team lineup</span>
+      <button aria-pressed={full} aria-label="Full view" onClick={() => {fullView.current = !full; setFull(!full);setOpen(false)}}>{full ? '− Detail' : '+ Full view'}</button></figcaption>
   </figure>
 }
-
-

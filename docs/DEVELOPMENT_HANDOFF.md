@@ -1,13 +1,13 @@
-﻿# Handoff pengembangan
+# Handoff pengembangan
 
 ## Status
 
-Fase 3 berada pada tahap review visual lokal. Lanjutkan dari checkpoint terbaru, dengan 8e2546e sebagai referensi prototype awal. Homepage meliputi identitas pribadi, Selected Work, Competition Journal, Achievements, Engineering Journey, About, keahlian teknis, dan kontak. Tersedia lima studi kasus dan tiga demo pendidikan. Hasil tim dengan sumber publik dan kontribusi pribadi tercatat terpisah dalam register media.
+Phase 4 melanjutkan checkpoint f647116. Preview produksi tersedia melalui perintah di README. Homepage meliputi identitas pribadi, Selected Work, Competition Journal, Achievements, Engineering Journey, About, keahlian teknis, dan kontak. Tersedia lima studi kasus dan tiga demo pendidikan. Hasil tim dengan sumber publik dan kontribusi pribadi tercatat terpisah dalam register media.
 
 ## Arsitektur
 
 - src/main.tsx menyusun halaman indeks, navigasi serta pemilihan halaman melalui pathname. Tautan asli browser mendukung deep link dan riwayat navigasi.
-- src/RobotPlate.tsx memilih enhancement atau fallback foto. src/scene.ts memuat Three.js secara dinamis, mengatur kamera, lantai, penanda kamera kepala, resize dan pembersihan GPU.
+- src/RobotPlate.tsx memilih enhancement atau fallback foto. src/scene.ts memuat Three.js secara dinamis, memproyeksikan satu bidang foto lineup dan jangkar nomor 1 dengan PerspectiveCamera. Titik sumber berada pada (0,79; 0,45) dari kiri atas. Resize, scroll, preferensi gerak dan perubahan framing menjadwalkan render sesuai kebutuhan.
 - src/work.ts menyimpan register konten; src/CaseStudy.tsx merender detail dan video. src/Filmstrip.tsx menghubungkan still ke waktu rekaman.
 - src/Demos.tsx memuat tiga diagram SVG dengan slider atau tombol native. Nilai dan distribusi sintetis untuk pengajaran.
 - src/style.css dan src/portfolio.css mengatur tipografi, palet, komposisi, motion dan breakpoint.
@@ -39,7 +39,17 @@ Playwright menggunakan msedge pada Windows dan chromium pada Linux. BROWSER_CHAN
 
 ## Terbuka untuk review
 
-- Jalankan QA pada Ubuntu kantor dan uji pointer pada GPU fisik. Validasi sesi ini memakai Edge di Windows dengan SwiftShader dan emulasi sentuh.
+- QA Phase 4 dijalankan pada Ubuntu dengan Chromium headless dan SwiftShader. Uji pada GPU fisik dan perangkat sentuh asli masih terbuka.
 - Tinjau framing potret, crop kepala robot, ukuran judul, dan urutan cerita sebelum publikasi. Cek hak foto kompetisi dan footage.
 - Tambahkan bukti motion, trajectory lokalisasi, serta dataset pengukuran depth ketika tersedia. Saat ini halaman motion berdasarkan keterangan pemilik.
 - Untuk hosting statis di masa depan, permintaan /work/* perlu dikembalikan ke index.html. Situs saat ini hanya disajikan lokal.
+
+## Review Phase 4
+
+Bandingkan review/phase4/before-1440.png dengan review/width-1440.png dan review/phase4/before-390.png dengan review/width-390.png. review/home-1440.png dan review/mobile-390.png memuat halaman penuh. Putar review/phase4/hero-interaction.webm untuk melihat anotasi dan framing.
+
+Untuk merekam ulang dengan preview produksi aktif, jalankan `node scripts/record-hero.mjs`. Kedua skrip browser menerima PREVIEW_URL, BROWSER_CHANNEL dan CHROMIUM_PATH (path executable opsional). Untuk perekaman, Playwright memerlukan FFmpeg. Instal dengan `npx playwright install ffmpeg` pada lokasi browser yang sama.
+
+Hero memakai lineup.webp dalam resolusi sumber 1280 × 853. Foto nomor 4 tetap tersedia sebagai arsip pendukung. Hubungan nomor 1 dengan pekerjaan Akbar berasal dari konfirmasi pemilik. Foto pendekatan frontal nomor 4 tidak digunakan untuk atribusi ini. Tautan profil mengikuti baseline. Handle Instagram belum tercantum dalam bukti yang tersedia.
+
+Backup source lokal dapat dibuat kembali dengan `git archive --format=zip --output=phase4-source.zip HEAD`. Arsip berisi berkas terlacak, termasuk turunan foto yang dibutuhkan dan bukti QA. Instal dependensi dari lockfile setelah ekstraksi.

@@ -140,3 +140,64 @@ footer .footer-name { font:700 clamp(30px,4vw,64px)/1 var(--display); margin-top
 .viewport:not(:has(canvas)) .camera-label{display:none}
 @media(prefers-reduced-motion:no-preference){.diagram circle{transition:cx .3s ease,cy .3s ease,opacity .26s ease,r .26s ease}.pitch-control circle{transition:none}}
 .personal-intro{display:flex;align-items:center;gap:18px}.portrait-byline{flex:none;display:block;border-bottom:3px solid var(--signal)}.portrait-byline img{display:block;width:70px;height:90px;object-fit:cover}.journey ol{list-style:none;margin:0 0 0 22%;padding:0}.journey li{display:grid;grid-template-columns:6rem 1fr;gap:22px;border-bottom:1px solid var(--line);padding:20px 0}.journey li small{font:.85rem var(--mono);color:var(--signal)}.journey h3{font:700 clamp(24px,2.5vw,38px)/1 var(--display);margin-bottom:8px}.journey p{max-width:64ch}.bio img{border-bottom:4px solid var(--signal)}@media(max-width:700px){.journey ol{margin:0}.journey li{grid-template-columns:4rem 1fr;gap:12px}.bio{grid-template-columns:100px 1fr}.personal-intro{gap:12px}.portrait-byline img{width:55px;height:72px}}
+
+/* Field photograph and its projected annotation share the original frame. */
+.hero { grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr); gap:3vw; align-items:center }
+.hero .copy { grid-area:1/1 }
+.hero .plate { grid-area:1/2; position:relative; background:transparent; color:var(--paper); height:auto }
+.plate .viewport { flex:none; aspect-ratio:1280/853; min-height:0; background:var(--ink) }
+.viewport .still,.viewport:not(.full) .still,.viewport.full .still { inset:0; width:100%; height:100%; transform:scale(1.075) }
+.viewport.full .still { transform:none }
+.plate figcaption { border-color:var(--line); padding-inline:0 }
+.marker { position:absolute; z-index:1; left:81.175%; top:44.625%; transform:translate(-50%,-50%) }
+.full .marker { left:79%; top:45% }
+.marker button { display:block; border-radius:50%; background:var(--signal); color:var(--ink); border:2px solid var(--ink); outline:1px solid var(--paper); width:44px; height:44px; font:bold 15px var(--mono); text-decoration:none }
+.marker button:focus-visible {outline:4px solid white}
+#keeper-note { position:absolute; z-index:2; right:2%; bottom:37px; background:var(--paper); color:var(--ink); padding:14px 32px 14px 15px; border-left:4px solid var(--signal); font:.8rem/1.45 var(--mono) }
+#keeper-note ul {padding-left:17px;margin:8px 0} #keeper-note button {position:absolute;right:5px;top:0;font-size:20px}
+.copy h1 { font-size:clamp(60px,6.8vw,128px) }
+.work-spread { display:grid;grid-template-columns:1fr 2.35fr;gap:4%;align-items:center;margin-top:28px }
+.project-preview {padding:12px;border-left:2px solid var(--signal);background:#222822}
+.project-preview img,.project-preview strong {display:block;width:100%;height:clamp(130px,13vw,240px);object-fit:contain}
+.project-preview strong {font:700 clamp(35px,4vw,65px)/1 var(--display)}
+.project-preview figcaption {padding-top:8px}.work-index a:is(:hover,:focus-visible) {color:var(--signal)}
+.journey li small {font:700 clamp(19px,2.2vw,38px)/1 var(--display)}
+.journal-entry .singapore {float:right;width:36%;margin:0 0 12px 12px}
+.awards dd {font:700 clamp(20px,2vw,33px)/1.2 var(--display)}
+.bio {grid-template-columns:minmax(160px,22%) 1fr .8fr}
+.bio h3 {font-size:clamp(48px,6vw,95px)}
+footer .footer-name {font-size:clamp(44px,6.5vw,110px)}
+.lab .readout {border-left:4px solid #90401f;padding-left:12px}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition {navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+ .stage-tabs button {transition:background .2s,color .2s}
+ .project-preview {animation:enter .25s ease-out}
+ @supports(animation-timeline:view()) {
+ .section-rule h2,.journey li small {animation:section-enter linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ @keyframes section-enter {from{transform:translateY(.45em);opacity:.65}}
+ }
+}
+@media(max-width:850px){.bio{grid-template-columns:minmax(100px,30%) 1fr}}
+@media(max-width:700px){
+ .hero {display:grid;grid-template-columns:1fr;gap:15px}.hero .copy,.hero .plate {grid-area:auto}.hero .copy {grid-row:1}
+ .copy h1 {font-size:clamp(56px,12vw,84px);margin:12px 0}.copy h1 span:first-child,.copy h1 span:nth-child(2){display:inline-block}.copy h1 span:first-child{margin-right:.15em}
+ .work-spread{display:flex;flex-direction:column-reverse;align-items:stretch;gap:14px}.project-preview img{height:150px}
+ .bio h3 {font-size:clamp(34px,8vw,52px)}.journey li{grid-template-columns:4.3rem 1fr}
+}
+/* Leave the documented jersey number visible underneath the leader. */
+.marker { width:0;height:0 }
+.marker::before {content:'';position:absolute;bottom:0;left:-1px;width:2px;height:28px;background:var(--paper);box-shadow:1px 0 var(--ink)}
+.marker button {position:absolute;bottom:27px;left:-22px}
+@media(prefers-reduced-motion:no-preference){
+ .plate .viewport {animation:field-reveal .65s cubic-bezier(.18,.76,.25,1) both}
+ @keyframes field-reveal {from{clip-path:inset(0 0 8% 0)}to{clip-path:inset(0)}}
+}
+.awards {grid-template-columns:1fr 2.35fr;gap:20px 4%;align-items:baseline}
+.team-placements {display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.team-placements strong {display:block;font:700 clamp(52px,6vw,104px)/1 var(--display);margin:12px 0}
+.team-placements h4,.expo h4 {font-size:clamp(21px,1.8vw,30px)}
+.expo {grid-column:2;border-top:1px solid var(--line);padding-top:14px}
+.expo p {margin-top:7px;max-width:65ch}.expo b {font: .85rem var(--mono);color:var(--signal);margin-right:8px}
+.journey li {grid-template-columns:minmax(6rem,19%) 1fr}
+@media(max-width:700px){.awards{grid-template-columns:1fr}.expo{grid-column:1}.journey li{grid-template-columns:4.8rem 1fr}.team-placements .kicker{font-size:.73rem}}
