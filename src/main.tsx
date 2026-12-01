@@ -13,10 +13,10 @@ function Header({home}:{home:boolean}){
 }
 function Hero(){
   return <section className="hero" aria-labelledby="headline"><RobotPlate/><div className="copy">
-    <p className="eyebrow"><i className="signal-rule"/>Robotics Developer <b>/</b> Batam, Indonesia</p>
+    <p className="eyebrow"><i className="signal-rule"/>Match Notebook <b>/</b> Robotics Engineering</p>
     <h1 id="headline">{['From','perception','to motion'].map((line,i)=><span key={line}><strong>{line}{i===2 && <em>.</em>}</strong>{' '}</span>)}</h1>
-    <div className="personal-intro"><a className="portrait-byline" href="#about" aria-label="About Muhammad Akbar Iqvi"><img src="/media/portrait.webp" width="70" height="90" alt="Muhammad Akbar Iqvi"/></a><div><p className="intro">I’m Muhammad Akbar Iqvi. I study how humanoid robots read the field, find their position and decide when to move.</p><p className="signature">Robotics Engineering · Politeknik Negeri Batam</p></div></div>
-  </div></section>
+  </div><div className="personal-intro"><a className="portrait-byline" href="#about" aria-label="About Muhammad Akbar Iqvi"><img src="/media/portrait.webp" width="70" height="90" alt="Muhammad Akbar Iqvi"/></a><div><p className="intro"><strong>Muhammad Akbar Iqvi</strong> I work on the yellow goalkeeper’s decisions, from reading the ball to choosing when to move.</p><p className="signature">Politeknik Negeri Batam · Indonesia</p></div></div>
+  </section>
 }
 
 function SelectedWork(){
@@ -42,21 +42,22 @@ function Journal(){
 
 function Journey(){
   return <section className="journey section-space" id="journey"><div className="section-rule"><h2>Engineering journey</h2><span>2024 — present</span></div>
+    <div className="journey-spread"><figure className="journey-note"><img src="/media/depth-plane.webp" alt="Recorded plane fit and estimated surface normal" loading="lazy"/><figcaption>ROS vision study<br/><a href="/work/surface-inclination">From depth returns to a surface normal ↗</a></figcaption></figure>
     <ol>{[
-      ['2024','Finding my way into robotics','Polibatam’s humanoid teams and their RoboCup history drew me into robotics. I began my journey in 2024.'],
-      ['2025','Learning through projects','At the International PBL Expo, my certificate records second place in Manufacturing Fabrication Process.'],
-      ['2026','Taking the work onto the field','In Singapore I worked on Smorphi movement logic. In Incheon I participated with Barelang FC. The competition results above belong to our teams.'],
-      ['Research','Connecting perception and motion','My work spans odometry and particle filtering, goalkeeper decisions and humanoid motion. With a depth camera, I also study how a robot can estimate the slope of a surface.']
-    ].map(([time,title,description])=><li key={time}><small>{time}</small><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></section>
+      ['2024','Starting in Batam','Polibatam’s humanoid teams and their RoboCup history drew me into robotics. I began my journey in 2024.'],
+      ['2025','At the PBL Expo','At the International PBL Expo, my certificate records second place in Manufacturing Fabrication Process.'],
+      ['2026','Two competitions, two roles','In Singapore I worked on Smorphi movement logic. In Incheon I participated with Barelang FC. The competition results above belong to our teams.'],
+      ['Research','Reading the ground beneath the robot','My work spans odometry and particle filtering, goalkeeper decisions and humanoid motion. With a depth camera, I also study how a robot can estimate the slope of a surface.']
+    ].map(([time,title,description])=><li key={time}><small>{time}</small><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol></div></section>
 }
 function About(){
   return <section id="about" className="about section-space"><div className="section-rule"><h2>About me</h2><span>Batam / Indonesia</span></div>
-    <div className="bio"><figure><img src="/media/portrait.webp" loading="lazy" width="209" height="270" alt="Portrait of Muhammad Akbar Iqvi"/></figure>
-    <div><h3>Muhammad<br/>Akbar Iqvi<em>.</em></h3><p>I started working in robotics in 2024, drawn to the humanoid teams at Politeknik Negeri Batam and their history at RoboCup. Today I study Robotics Engineering. On Barelang FC’s yellow number 1, my work starts with the ball and ends with a decision. Should the keeper advance, hold position or retreat?</p></div>
-    <div className="expertise"><h2>Technical expertise</h2><dl><dt>Perception & estimation</dt><dd>Computer vision, depth sensing, odometry and <a href="/work/localization">particle filters</a></dd><dt>Software & motion</dt><dd>Python, C++, ROS 2, Ubuntu and <a href="/work/humanoid-motion">humanoid motion</a>, inverse kinematics</dd><dt>Embedded platforms</dt><dd>Jetson Xavier, Radxa and ESP32</dd></dl></div></div></section>
+    <div className="bio"><figure><img src="/media/portrait.webp" loading="lazy" width="209" height="270" alt="Portrait of Muhammad Akbar Iqvi"/><figcaption>Robotics Engineering<br/>Politeknik Negeri Batam</figcaption></figure>
+    <div><h3>Muhammad<br/>Akbar Iqvi<em>.</em></h3><p>Polibatam’s humanoid teams drew me into robotics in 2024. Working on the goalkeeper gave me a question I could test on the field. Seeing the ball is one thing. Knowing when to leave the goal is another.</p><p>I use estimated distance and head orientation to decide when the keeper should move. My research into localization explores a related question. Where is the robot when it makes that decision?</p></div>
+    <div className="expertise"><h2>Technical expertise</h2><dl><dt>Perception & estimation</dt><dd><a href="/work/localization">Estimating pose</a> with odometry and particle filters. <a href="/work/surface-inclination">Estimating slope</a> from depth-camera returns.</dd><dt>Software & motion</dt><dd>Python, C++, ROS 2, Ubuntu and <a href="/work/humanoid-motion">humanoid motion</a>, inverse kinematics</dd><dt>Embedded platforms</dt><dd>Jetson Xavier, Radxa and ESP32</dd></dl></div></div></section>
 }
 function Footer(){
-  return <footer id="contact"><div><h2>Contact</h2><p className="footer-name">Muhammad Akbar Iqvi</p></div><div className="contacts"><a href="https://www.linkedin.com/in/muhammad-akbar-iqvi-115989355/">LinkedIn ↗</a><a href="https://github.com/AkbarL090">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+  return <footer id="contact"><div><h2>Contact · Batam, Indonesia</h2><p className="footer-name">Get in touch<em>.</em></p></div><div className="contacts"><a href="https://www.linkedin.com/in/muhammad-akbar-iqvi-115989355/">LinkedIn ↗</a><a href="https://github.com/AkbarL090">GitHub ↗</a><a href="https://www.instagram.com/akbar_iqvi/">Instagram ↗</a><a href="#top">Back to top ↑</a></div></footer>
 }
 
 function App(){

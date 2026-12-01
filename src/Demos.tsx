@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useState, type PointerEvent, type ReactNode } from 'react'
 
 function Lab({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return <section className="lab" aria-label={title}><p className="kicker">Illustrative simulation</p><h2>{title}</h2><p className="lab-intro">{description}</p>{children}</section>
@@ -28,12 +28,12 @@ export function KeeperDemo(){
   }
   return <Lab title="Read the ball" description="Move the ball on the pitch or use the sliders. The model assumes a level field and a fixed camera height. All distances use illustrative field units.">
     <svg className="diagram pitch-control" viewBox="0 0 480 240" role="img" aria-label="Field with a keeper, movable ball and shaded penalty area" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);place(e)}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))place(e)}}>
-      <rect x="12" y="57" width="90" height="126" fill="#c9d5c1"/><Pitch/>
+      <rect x="12" y="57" width="90" height="126" fill="#c9d5c1"/><Pitch/><text x="17" y="212">Penalty line · 102</text>
       <path d={`M${keeper} 120 L${ball.x} ${ball.y}`} stroke="#8a4228" strokeDasharray="5 4"/>
       <circle cx={keeper} cy="120" r="8" fill="#1d4235"/><circle cx={ball.x} cy={ball.y} r="7" fill="#d05026" stroke="#63301b" strokeWidth="2"/>
     </svg><div className="legend">Green · Keeper　 Orange · Ball　 Shaded · Penalty area</div>
     <div className="controls"><Slider name="Ball across field" min={12} max={468} value={ball.x} onChange={x=>setBall({...ball,x})}/><Slider name="Ball across goal" min={12} max={228} value={ball.y} onChange={y=>setBall({...ball,y})}/><Slider name="Keeper advance" min={12} max={130} value={keeper} onChange={setKeeper}/></div>
-    <p className="readout" aria-live="polite">{action}</p><p className="legend">Distance {separation.toFixed(1)} units · Pan {pan.toFixed(0)}° · Downward tilt {tilt.toFixed(0)}°</p><p className="method">Here the keeper prepares for a save within 55 units and retreats beyond the penalty line at 102. These thresholds belong to this teaching model.</p>
+    <p className="readout" aria-live="polite"><small>Keeper decision</small>{action}</p><p className="legend">Distance {separation.toFixed(1)} units · Pan {pan.toFixed(0)}° · Downward tilt {tilt.toFixed(0)}°</p><p className="method">Here the keeper prepares for a save within 55 units and retreats beyond the penalty line at 102. These thresholds belong to this teaching model.</p>
   </Lab>
 }
 
@@ -81,7 +81,7 @@ export function DepthDemo(){
       {pass===2 && <g stroke="#9c3c1e" fill="#9c3c1e"><path d={`M240 148L${nx} ${ny}`} strokeWidth="3"/><circle cx={nx} cy={ny} r="4"/><text x={nx-8} y={ny-10} stroke="none" fontSize="13">n</text></g>}
     </svg><div className="stage-tabs">{passes.map((label,i)=><button key={label} aria-pressed={pass===i} onClick={()=>setPass(i)}>{label}</button>)}</div>
     <Slider name="Surface angle" min={0} max={55} value={angle} unit="°" onChange={setAngle}/>
-    <p className="readout">Inclination {angle}°</p><p className="method">{['Dense returns include points away from the dominant surface.','A voxel grid groups nearby points and keeps a representative sample. The sparser drawing illustrates that reduction.','RANSAC tests candidate planes against point support. This diagram draws the known synthetic plane and its normal. The angle between the normal and vertical gives the inclination.'][pass]}</p>
+    <p className="readout"><small>Relative to vertical</small>Inclination {angle}°</p><p className="method">{['Dense returns include points away from the dominant surface.','A voxel grid groups nearby points and keeps a representative sample. The sparser drawing illustrates that reduction.','RANSAC tests candidate planes against point support. This diagram draws the known synthetic plane and its normal. The angle between the normal and vertical gives the inclination.'][pass]}</p>
   </Lab>
 }
 

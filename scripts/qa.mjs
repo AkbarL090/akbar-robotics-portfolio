@@ -26,10 +26,18 @@ function passed(s){checks.push(s);console.log(s)}
 try{
   const page=browser.pages()[0]
   observe(page)
+  await page.addInitScript(()=>{
+    window.openingAnimations=[]
+    document.addEventListener('animationstart',e=>window.openingAnimations.push(e.animationName))
+  })
   await page.goto(origin)
   await page.evaluate(()=>document.fonts.ready)
   const canvas=page.locator('canvas')
   await canvas.waitFor()
+  await page.waitForFunction(()=>['lineup-open','headline-cut'].every(n=>window.openingAnimations.includes(n)))
+  const social=['https://github.com/AkbarL090','https://www.linkedin.com/in/muhammad-akbar-iqvi-115989355/','https://www.instagram.com/akbar_iqvi/']
+  for(const url of social) assert.equal(await page.locator('footer a').evaluateAll((links,target)=>links.filter(a=>a.href===target).length,url),1)
+  passed('Coordinated photographic and headline entrances; three owner-confirmed social URLs')
   const hero=await page.locator('.hero').boundingBox()
   const sleep=()=>page.waitForTimeout(1200)
   const shot=name=>page.screenshot({path:'review/'+name+'.png',animations:'allow'})
@@ -96,6 +104,13 @@ try{
     }
     passed('Layout without horizontal overflow at '+width+' px')
   }
+  const year=page.locator('.journey li').first()
+  const beforeTrace=await year.evaluate(el=>getComputedStyle(el,'::after').transform)
+  await year.evaluate(el=>el.scrollIntoView({block:'center'}))
+  await page.waitForTimeout(200)
+  assert.notEqual(await year.evaluate(el=>getComputedStyle(el,'::after').transform),beforeTrace)
+  passed('Journey year rule advances with native scroll')
+  await page.evaluate(()=>window.scrollTo(0,0))
   await page.emulateMedia({reducedMotion:'reduce'})
   await canvas.waitFor({state:'detached'})
   assert.ok(await page.locator('.still').evaluate(i=>i.complete && i.naturalWidth>0))

@@ -1,6 +1,6 @@
 # Match Notebook · Muhammad Akbar Iqvi
 
-Portfolio engineering interaktif berbahasa Inggris. Homepage memperkenalkan Akbar melalui potret, pekerjaan di Barelang FC, dan perjalanan robotika sejak 2024. Lima studi kasus memiliki URL sendiri. Tiga demo menjelaskan keputusan keeper, estimasi pose, dan kemiringan bidang dengan data sintetis.
+Phase 5 · Portfolio engineering interaktif berbahasa Inggris. Homepage memperkenalkan Akbar melalui potret, pekerjaan di Barelang FC, dan perjalanan robotika sejak 2024. Lima studi kasus memiliki URL sendiri. Tiga demo menjelaskan keputusan keeper, estimasi pose, dan kemiringan bidang dengan data sintetis.
 
 ## Menjalankan
 
@@ -21,6 +21,7 @@ Arahkan pointer, fokuskan atau ketuk penanda 01 di atas goalkeeper kuning. Anota
 
 - [Handoff Windows dan Ubuntu](docs/DEVELOPMENT_HANDOFF.md)
 - [Asal media dan batas klaim](docs/media-evidence.md)
+- [Perbandingan Phase 4–5](review/phase5/comparison-1440.png) dan [rekaman interaksi](review/phase5/hero-and-motion.webm)
 - [Laporan QA](review/QA.md)
 - [Desktop](review/home-1440.png) dan [mobile](review/mobile-390.png)
 

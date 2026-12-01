@@ -3,12 +3,14 @@ import * as T from 'three'
 export function mountScene(host: HTMLElement, fullView: () => boolean) {
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
-  const context = canvas.getContext('webgl2', { antialias: true, alpha: false })
+  const context = canvas.getContext('webgl2', { antialias: false, alpha: false })
   if (!context) return () => {}
   const renderer = new T.WebGLRenderer({ canvas, context })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(32, 1, .05, 20)
+  const openingStart = host.getAnimations()[0]?.startTime
+  const openingTime = typeof openingStart === "number" ? openingStart : performance.now()
   const aspect = 1280 / 853
   let ready = false, disposed = false
   const photo = new T.TextureLoader().load('/media/lineup.webp', () => {
@@ -19,6 +21,7 @@ export function mountScene(host: HTMLElement, fullView: () => boolean) {
   scene.add(plane)
   const annotation = host.querySelector<HTMLElement>('.marker')
   const anchor = new T.Vector3((.79 - .5) * aspect, .5 - .45, 0)
+  const projected = new T.Vector3()
   const hero = host.closest('section')!
   let x=0,y=0,dx=0,dy=0,zoom=0,visible=true,frame=0,last=0
   function move(e:PointerEvent) {
@@ -38,16 +41,23 @@ export function mountScene(host: HTMLElement, fullView: () => boolean) {
     x=damp(x,dx); y=damp(y,dy); zoom=damp(zoom,Number(fullView()))
     const scroll=T.MathUtils.clamp(-hero.getBoundingClientRect().top/hero.offsetHeight,0,1)
     const distance=1/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))
-    camera.position.set(x*.042,y*.025,distance/(1.075-.067*zoom+scroll*.025))
-    camera.lookAt(0,0,0)
+    // One photographic plane. Start low on the ball, then settle at the lineup.
+    // Use the CSS reveal clock so late WebGL initialization joins the opening in progress.
+    const entrance = (1 - T.MathUtils.clamp((now-openingTime)/900,0,1)) ** 3
+    const detail = 1 - zoom
+    const magnification = 1.008 + detail*(.067 + entrance*.085 + scroll*.08)
+    const aimX = detail*(x*.022 + scroll*.034)
+    const aimY = detail*(y*.009 - entrance*.032)
+    camera.position.set(aimX + detail*(x*.095 - entrance*.06), aimY + detail*y*.045, distance/magnification)
+    camera.lookAt(aimX,aimY,0)
     renderer.render(scene,camera)
     if(!canvas.isConnected) host.append(canvas)
     if(annotation){
-      const head = anchor.clone().project(camera)
-      annotation.style.left=((head.x+1)*50)+'%'
-      annotation.style.top=((1-head.y)*50)+'%'
+      projected.copy(anchor).project(camera)
+      annotation.style.left=((projected.x+1)*50)+'%'
+      annotation.style.top=((1-projected.y)*50)+'%'
     }
-    if(Math.abs(x-dx)+Math.abs(y-dy)+Math.abs(zoom-Number(fullView()))>.00015) schedule()
+    if(entrance>0 || Math.abs(x-dx)+Math.abs(y-dy)+Math.abs(zoom-Number(fullView()))>.00015) schedule()
   }
   function resize(){
     camera.aspect=host.clientWidth/Math.max(1,host.clientHeight)

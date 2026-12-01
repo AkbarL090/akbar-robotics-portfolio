@@ -19,7 +19,15 @@ try {
   await page.waitForTimeout(1000)
   await page.getByRole('button',{name:'Full view'}).click()
   await page.waitForTimeout(1000)
+  await page.mouse.wheel(0,530)
+  await page.waitForTimeout(550)
+  for(const i of [0,1,2,3]){
+    await page.locator('.work-index a').nth(i).hover()
+    await page.waitForTimeout(450)
+  }
+  await page.locator('.journey li').first().scrollIntoViewIfNeeded()
+  await page.waitForTimeout(800)
   await page.close()
-  await video.saveAs('review/phase4/hero-interaction.webm')
+  await video.saveAs('review/phase5/hero-and-motion.webm')
   await video.delete()
 } finally {await browser.close()}
